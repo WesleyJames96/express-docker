@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: expressminiproject
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: expressminiproject
+  template:
+    metadata:
+      labels:
+        app: expressminiproject
+    spec:
+      containers:
+        - name: api
+          image: expressminiproject:local
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 3000
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 20
